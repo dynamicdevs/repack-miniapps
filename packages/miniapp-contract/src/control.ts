@@ -24,12 +24,6 @@ export interface ManifestVersionEntry {
 export interface ChannelPointers {
   readonly stable?: SemVer;
   readonly candidate?: SemVer;
-  /**
-   * Solo en DEV y QA: la versión anterior a `stable` en ese ambiente, compatible con el host. Es a
-   * donde vuelve el auto rollback del host si `stable` falla (en esos ambientes no hay candidata:
-   * `stable` es siempre la última instalada). Un host que no lo conoce lo ignora.
-   */
-  readonly previous?: SemVer;
 }
 
 export interface ControlManifestBody {

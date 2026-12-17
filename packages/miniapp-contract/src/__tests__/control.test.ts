@@ -71,15 +71,6 @@ describe("selectVersion", () => {
     expect(r?.channelUsed).toBe("stable");
     expect(r?.artifact.url).toContain("ios");
   });
-  it("previous no cambia la selección por canal (un host viejo lo ignora)", () => {
-    const withPrevious: ControlManifestBody = {
-      ...body,
-      hosts: { "0.2.0": { lab_saludo: { stable: "0.1.8" as never, previous: "0.1.7" as never } } },
-    };
-    expect(isSignedControlManifest({ body: withPrevious, signature: "a" })).toBe(true);
-    expect(selectVersion(withPrevious, "0.2.0", "lab_saludo", "stable", "android")?.version).toBe("0.1.8");
-    expect(selectVersion(withPrevious, "0.2.0", "lab_saludo", "candidate", "android")?.version).toBe("0.1.8");
-  });
   it("lib → estable", () => {
     expect(selectVersion(body, "0.2.0", "lab_saludo", "lib", "android")?.version).toBe("0.1.7");
   });
